@@ -1,5 +1,7 @@
 # React + TypeScript + Vite + Tailwind
 
+Web de Technological World Bolivia. Consulta [PERSONALIZACION.md](PERSONALIZACION.md) para ejecutar, verificar, personalizar y publicar la versión actual. Requiere Node.js 22.18+.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

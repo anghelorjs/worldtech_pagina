@@ -26,6 +26,7 @@ export function useGsapEntrance<T extends HTMLElement>(options: EntranceOptions)
   } = options;
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       const from: gsap.TweenVars = { opacity: 0, duration, ease: 'power3.out', delay };
 
@@ -59,7 +60,7 @@ export function useGsapEntrance<T extends HTMLElement>(options: EntranceOptions)
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [targets, preset, stagger, delay, duration, start]);
 
   return containerRef;
 }

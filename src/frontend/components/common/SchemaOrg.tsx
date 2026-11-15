@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import { site, socialLinks } from '../../../data/site';
 
 interface SchemaOrgProps {
   type: 'Organization' | 'WebSite' | 'LocalBusiness' | 'Service' | 'Product';
@@ -14,7 +14,7 @@ interface SchemaOrgProps {
     streetAddress: string;
     addressLocality: string;
     addressRegion: string;
-    postalCode: string;
+    postalCode?: string;
     addressCountry: string;
   };
   sameAs?: string[]; 
@@ -25,26 +25,20 @@ interface SchemaOrgProps {
 
 const SchemaOrg: React.FC<SchemaOrgProps> = ({
   type,
-  name = 'Technological World',
-  url = 'https://technologicalworld.website',
-  logo = '/src/frontend/assets/images/logo-dark.webp',
-  description = 'Soluciones tecnológicas innovadoras para impulsar tu negocio',
-  image = '/src/frontend/assets/images/hero-image.webp',
-  telephone = '+59177575921',
-  email = 'technological.world.dev@gmail.com',
+  name = site.name,
+  url = site.url,
+  logo = '/brand-logo.webp',
+  description = site.description,
+  image = '/og-cover.png',
+  telephone = site.phone,
+  email = site.email,
   address = {
-    streetAddress: 'Av. 6 de Marzo Nro. 150 Entre calles 2 y 3 Piso 1',
-    addressLocality: 'La Paz',
+    streetAddress: site.address,
+    addressLocality: 'El Alto',
     addressRegion: 'La Paz',
-    postalCode: '0000',
     addressCountry: 'BO',
   },
-  sameAs = [
-    'https://www.facebook.com/profile.php?id=61576156485234',
-    'https://github.com/TechnologicalWorld',
-    'https://www.youtube.com/@TechnologicalWorld-b1z',
-    'https://discord.gg/DsbjuVyArS',
-  ],
+  sameAs = socialLinks.map(link => link.url),
   price,
   currency = 'BOB',
   areaServed = 'Bolivia',
@@ -57,14 +51,14 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
       name,
       url,
       description,
-      image: image.startsWith('http') ? image : `https://technologicalworld.website${image}`,
+      image: new URL(image, site.url).href,
     };
 
     switch (type) {
       case 'Organization':
         return {
           ...baseSchema,
-          logo: logo.startsWith('http') ? logo : `https://technologicalworld.website${logo}`,
+          logo: new URL(logo, site.url).href,
           sameAs,
           contactPoint: {
             '@type': 'ContactPoint',
@@ -85,22 +79,13 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
             '@type': 'PostalAddress',
             ...address,
           },
-          openingHours: 'Mo-Fr 09:00-18:00',
-          priceRange: '$$',
           sameAs,
         };
 
       case 'WebSite':
         return {
           ...baseSchema,
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: {
-              '@type': 'EntryPoint',
-              urlTemplate: `https://technologicalworld.website/search?q={search_term_string}`,
-            },
-            'query-input': 'required name=search_term_string',
-          },
+          inLanguage: 'es-BO',
         };
 
       case 'Service':
@@ -109,8 +94,8 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
           '@type': 'Service',
           provider: {
             '@type': 'Organization',
-            name: 'Technological World',
-            url: 'https://technologicalworld.website',
+            name: site.name,
+            url: site.url,
           },
           areaServed: {
             '@type': 'Country',
@@ -141,11 +126,9 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
   };
 
   return (
-    <Helmet>
-      <script type="application/ld+json">
-        {JSON.stringify(generateSchema())}
-      </script>
-    </Helmet>
+    <script type="application/ld+json">
+      {JSON.stringify(generateSchema()).replaceAll('<', '\\u003c')}
+    </script>
   );
 };
 
