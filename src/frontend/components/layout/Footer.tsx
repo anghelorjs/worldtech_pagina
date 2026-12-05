@@ -1,18 +1,101 @@
-import { navigation, site, socialLinks } from '../../../data/site';
-import { servicios } from '../../../data/servicios';
-import Brand from '../common/Brand';
-import Icon from '../common/Icon';
+import React from 'react';
+import { useTheme } from '../../hooks/useTheme';
+import Container from '../common/Container';
+import QuickLinks from '../common/QuickLinks';
+import ServiceLinks from '../common/ServiceLinks';
+import FooterContact from '../common/FooterContact';
 
-export default function Footer() {
-  return <footer className="bg-canvas py-12">
-    <div className="page-container">
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1.3fr_1fr]">
-        <div><Brand /><p className="mt-5 max-w-xs text-xs leading-relaxed text-muted">Software, información y equipos.<br />Tecnología con propósito, desde Bolivia.</p></div>
-        <nav aria-label="Navegación del pie de página"><h2 className="mb-4 text-xs font-semibold">Explora</h2><ul className="grid gap-3">{navigation.map(link => <li key={link.href}><a href={link.href} className="rounded text-xs text-muted hover:text-accent">{link.label}</a></li>)}</ul></nav>
-        <nav aria-label="Servicios del pie de página"><h2 className="mb-4 text-xs font-semibold">Especialidades</h2><ul className="grid gap-3">{servicios.map(service => <li key={service.id}><a href={`#${service.id}`} className="rounded text-xs text-muted hover:text-accent">{service.label}</a></li>)}</ul></nav>
-        <div><h2 className="mb-4 text-xs font-semibold">Conecta</h2><ul className="grid gap-3">{socialLinks.map(social => <li key={social.name}><a href={social.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded text-xs text-muted hover:text-accent">{social.name}<Icon name="external" className="h-3 w-3" /></a></li>)}</ul></div>
-      </div>
-      <div className="mt-10 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[11px] text-muted sm:flex-row"><p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p><a href="#inicio" className="inline-flex w-fit items-center gap-2 rounded hover:text-accent">Volver al inicio <span aria-hidden="true">↑</span></a></div>
-    </div>
-  </footer>;
-}
+import logoLight from '../../assets/images/logo-light.webp';
+import logoDark from '../../assets/images/logo-dark.webp';
+
+const Footer: React.FC = () => {
+  const { theme } = useTheme();
+  
+  const quickLinks = [
+    { name: 'Inicio', href: '#inicio' },
+    { name: 'Sobre Nosotros', href: '#sobre-nosotros' },
+    { name: 'Servicios', href: '#servicios' },
+    { name: 'Contacto', href: '#contacto' },
+  ];
+
+  const services = [
+    { name: 'Informática Forense', href: '#servicios' },
+    { name: 'Sistemas Web', href: '#servicios' },
+    { name: 'Landing Pages', href: '#servicios' },
+    { name: 'E-commerce', href: '#servicios' },
+  ];
+
+  const currentYear = new Date().getFullYear();
+
+  const logoSrc = theme === 'dark' ? logoLight : logoDark;
+
+  return (
+    <footer 
+      className="py-12 transition-colors duration-300"
+      style={{ 
+        backgroundColor: theme === 'dark' ? '#000000' : '#DAF5FF'
+      }}
+    >
+      <Container>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* Logo */}
+          <div className="flex justify-center lg:justify-center">
+            <img 
+              src={logoSrc}
+              alt="Technological World" 
+              className="h-40 w-auto"
+            />
+          </div>
+
+          {/* Enlaces Rápidos */}
+          <div className='lg:justify-center'>
+            <h3 className={`text-lg font-semibold mb-4 text-center lg:text-center ${
+              theme === 'dark' ? 'text-white' : 'text-gray-900'
+            }`}>
+              Enlaces Rápidos
+            </h3>
+            <QuickLinks links={quickLinks} />
+          </div>
+
+          {/* Servicios */}
+          <div>
+            <h3 className={`text-lg font-semibold mb-4 text-center lg:text-center ${
+              theme === 'dark' ? 'text-white' : 'text-gray-900'
+            }`}>
+              Servicios
+            </h3>
+            <ServiceLinks services={services} />
+          </div>
+
+          {/* Contacto */}
+          <div>
+            <h3 className={`text-lg font-semibold mb-4 text-center lg:text-center ${
+              theme === 'dark' ? 'text-white' : 'text-gray-900'
+            }`}>
+              Contacto
+            </h3>
+            <div className="flex justify-center lg:justify-center">
+              <FooterContact 
+                email="technological.world.dev@gmail.com"
+                phone="77575921"
+                location="https://maps.app.goo.gl/HWmuf5E2ntze7nQD6"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className={`border-t pt-8 ${
+          theme === 'dark' ? 'border-gray-800' : 'border-gray-400'
+        }`}>
+          <p className={`text-center text-sm ${
+            theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+          }`}>
+            © {currentYear} Technological World. Todos los derechos reservados.
+          </p>
+        </div>
+      </Container>
+    </footer>
+  );
+};
+
+export default Footer;

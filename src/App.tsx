@@ -1,33 +1,63 @@
 import { lazy, Suspense } from 'react';
 import { ThemeProvider } from './frontend/context/ThemeContext';
 import Header from './frontend/components/layout/Header';
-import Footer from './frontend/components/layout/Footer';
 import Hero from './frontend/components/sections/Hero';
-import Clients from './frontend/components/sections/Clients';
-import Services from './frontend/components/sections/Services';
-import About from './frontend/components/sections/About';
-import { useHashNavigation } from './frontend/hooks/useHashNavigation';
+import SeparadorWaveInvertido from './frontend/components/common/SeparadorWaveInvertido';
+import SeparadorWaveAzul from './frontend/components/common/SeparadorWaveAzul';
+import SeparadorWaveNegro from './frontend/components/common/SeparadorWaveNegro';
+import SEO from './frontend/components/common/SEO';
 
-const Products = lazy(() => import('./frontend/components/sections/Products'));
+const LoadingSpinner = () => (
+  <div className="flex justify-center items-center py-20">
+    <div className="w-12 h-12 border-4 border-t-blue-500 border-b-purple-500 border-l-transparent border-r-transparent rounded-full animate-spin"></div>
+  </div>
+);
+
+const About = lazy(() => import('./frontend/components/sections/About'));
+const Services = lazy(() => import('./frontend/components/sections/Services'));
 const Contact = lazy(() => import('./frontend/components/sections/Contact'));
+const Footer = lazy(() => import('./frontend/components/layout/Footer'));
 
-function SectionLoading() {
-  return <div className="page-container py-20" role="status"><p className="text-sm text-muted">Cargando contenido…</p></div>;
+function App() {
+  return (
+    <ThemeProvider>
+      <SEO />
+      <div className="relative min-h-screen bg-black text-white">
+        <Header />
+        <main>
+          <Hero /> 
+          
+          <div className="relative">
+            <SeparadorWaveInvertido/>
+          </div>
+          
+          <Suspense fallback={<LoadingSpinner />}>
+            <About />
+          </Suspense>
+          
+          <div className="relative">
+            <SeparadorWaveAzul />
+          </div>
+          
+          <Suspense fallback={<LoadingSpinner />}>
+            <Services />
+          </Suspense>
+          
+          <div className="relative">
+            <SeparadorWaveNegro />
+          </div>
+          
+          <Suspense fallback={<LoadingSpinner />}>
+            <Contact />
+          </Suspense>
+        </main>
+        
+        <Suspense fallback={<LoadingSpinner />}>
+          <Footer />
+        </Suspense>
+      </div>
+    </ThemeProvider>
+  );
 }
 
-export default function App() {
-  useHashNavigation();
-  return <ThemeProvider>
-    <a href="#contenido" className="sr-only fixed left-4 top-4 z-[100] rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-canvas focus:not-sr-only">Saltar al contenido</a>
-    <Header />
-    <main id="contenido" tabIndex={-1}>
-      <Hero />
-      <Clients />
-      <Services />
-      <Suspense fallback={<SectionLoading />}><Products /></Suspense>
-      <About />
-      <Suspense fallback={<SectionLoading />}><Contact /></Suspense>
-    </main>
-    <Footer />
-  </ThemeProvider>;
-}
+export default App;

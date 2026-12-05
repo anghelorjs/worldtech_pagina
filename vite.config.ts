@@ -6,18 +6,45 @@ import viteCompression from 'vite-plugin-compression';
 export default defineConfig({
   plugins: [
     react(),
-    viteCompression({ algorithm: 'gzip', ext: '.gz' }),
-    viteCompression({ algorithm: 'brotliCompress', ext: '.br' }),
-    ...(process.env.ANALYZE === 'true' ? [visualizer({ open: false, filename: 'dist/stats.html' })] : []),
+    viteCompression({
+      algorithm: 'gzip',
+      ext: '.gz',
+    }),
+    viteCompression({
+      algorithm: 'brotliCompress',
+      ext: '.br',
+    }),
+    visualizer({
+      open: true,
+      filename: 'dist/stats.html',
+    }),
   ],
+  
   build: {
+    outDir: 'dist',
     sourcemap: false,
+    minify: 'esbuild',
     rollupOptions: {
       output: {
-        manualChunks: { 'react-vendor': ['react', 'react-dom'] },
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-helmet-async'],
+          'icons': ['./src/frontend/assets/icons/index.tsx'],
+        },
+        entryFileNames: 'assets/[name].[hash].js',
+        chunkFileNames: 'assets/[name].[hash].js',
+        assetFileNames: 'assets/[name].[hash].[ext]',
       },
     },
-    chunkSizeWarningLimit: 400,
+    chunkSizeWarningLimit: 1000,
+    assetsInlineLimit: 4096,
   },
-  server: { open: false },
+
+  server: {
+    open: true,
+    cors: true,
+  },
+
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-helmet-async'],
+  },
 });
