@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { navLinks } from '../../../data/navigation';
+import React, { useState, useEffect, useRef } from 'react';
 import ThemeToggle from '../common/ThemeToggle';
 import { useTheme } from '../../hooks/useTheme';
 
@@ -9,6 +10,7 @@ import logoDark from '../../assets/images/logo-dark.webp';
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { theme } = useTheme();
 
   useEffect(() => {
@@ -19,16 +21,22 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isMenuOpen]);
+
   const handleLinkClick = () => {
     setIsMenuOpen(false);
   };
 
-  const navLinks = [
-    { name: 'Inicio', href: '#inicio' },
-    { name: 'Sobre Nosotros', href: '#sobre-nosotros' },
-    { name: 'Servicios', href: '#servicios' },
-    { name: 'Contacto', href: '#contacto' },
-  ];
 
   // ✅ USAR LAS IMPORTACIONES EN VEZ DE RUTAS STRING
   const logoSrc = theme === 'dark' ? logoLight : logoDark;
@@ -62,7 +70,7 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Menú de navegación desktop */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map(link => (
               <a
                 key={link.name}
@@ -84,10 +92,12 @@ const Navbar: React.FC = () => {
             {/* Botón de tema */}
             <ThemeToggle />
 
-            <button
+            <button ref={menuButton}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/10 dark:bg-white/10 hover:bg-white/20 dark:hover:bg-white/20 transition-colors"
-              aria-label="Toggle menu"
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/10 dark:bg-white/10 hover:bg-white/20 dark:hover:bg-white/20 transition-colors"
+              aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-controls="menu-movil"
+              aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? (
                 <svg 
@@ -129,9 +139,9 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Menú móvil desplegable */}
-        <div 
+        <div id="menu-movil"
           className={`
-            md:hidden fixed left-0 right-0 top-[88px] mx-4 px-6 py-8
+            lg:hidden fixed left-0 right-0 top-[88px] mx-4 px-6 py-8
             rounded-3xl transition-all duration-300 ease-in-out
             ${theme === 'dark' 
               ? 'bg-black/95 backdrop-blur-xl border border-white/20' 
@@ -166,7 +176,7 @@ const Navbar: React.FC = () => {
 
       {isMenuOpen && (
         <div 
-          className={`md:hidden fixed inset-0 -z-10 ${
+          className={`lg:hidden fixed inset-0 -z-10 ${
             theme === 'dark' ? 'bg-black/50' : 'bg-black/20'
           } backdrop-blur-sm`}
           onClick={() => setIsMenuOpen(false)}

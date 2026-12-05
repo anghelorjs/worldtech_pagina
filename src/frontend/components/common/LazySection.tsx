@@ -1,12 +1,12 @@
 import { Suspense } from 'react';
 import LoadingSpinner from './LoadingSpinner';
 
-interface LazySectionProps {
-  component: React.LazyExoticComponent<React.ComponentType<any>>;
-  props?: any;
+interface LazySectionProps<P extends object> {
+  component: React.ComponentType<P>;
+  props: P;
 }
 
-const LazySection: React.FC<LazySectionProps> = ({ component: Component, props }) => {
+function LazySection<P extends object>({ component: Component, props }: LazySectionProps<P>) {
   return (
     <Suspense fallback={<LoadingSpinner />}>
       <Component {...props} />

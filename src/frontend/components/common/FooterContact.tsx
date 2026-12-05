@@ -43,7 +43,7 @@ const FooterContact: React.FC<FooterContactProps> = ({
             </a>
             <div className="contact-info">
               <span className="contact-label">WhatsApp:</span>
-              <a href={`https://wa.me/${phone}`} className="contact-value">{phone}</a>
+              <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="contact-value">{phone}</a>
             </div>
           </li>
 

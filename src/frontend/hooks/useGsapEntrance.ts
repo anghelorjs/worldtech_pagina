@@ -59,7 +59,7 @@ export function useGsapEntrance<T extends HTMLElement>(options: EntranceOptions)
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [targets, preset, stagger, delay, duration, start]);
 
   return containerRef;
 }

@@ -43,7 +43,7 @@ const Hero: React.FC = () => {
         ref={sectionRef}
         id="inicio"
         className={`min-h-screen flex items-center overflow-hidden ${
-          theme === 'dark' ? 'bg-black' : 'bg-[#DAF5FF]'
+          theme === 'dark' ? 'bg-black' : 'bg-[#F8FAFC]'
         }`}
       >
         <Container>
@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
                 <span
                   className="block leading-[1.5] font-bold"
                   style={{
-                    background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)',
+                    background: 'var(--heading-gradient)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',

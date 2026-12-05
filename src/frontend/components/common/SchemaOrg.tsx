@@ -27,9 +27,9 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
   type,
   name = 'Technological World',
   url = 'https://technologicalworld.website',
-  logo = '/src/frontend/assets/images/logo-dark.webp',
+  logo = '/brand-logo.webp',
   description = 'Soluciones tecnológicas innovadoras para impulsar tu negocio',
-  image = '/src/frontend/assets/images/hero-image.webp',
+  image = '/og-cover.png',
   telephone = '+59177575921',
   email = 'technological.world.dev@gmail.com',
   address = {
@@ -41,9 +41,7 @@ const SchemaOrg: React.FC<SchemaOrgProps> = ({
   },
   sameAs = [
     'https://www.facebook.com/profile.php?id=61576156485234',
-    'https://github.com/TechnologicalWorld',
     'https://www.youtube.com/@TechnologicalWorld-b1z',
-    'https://discord.gg/DsbjuVyArS',
   ],
   price,
   currency = 'BOB',

@@ -7,5 +7,17 @@ html {
 }
 
 body {
-  background-color: black;
+  background-color: #f8fafc;
+}
+:root {
+  --heading-gradient: linear-gradient(120deg, #9d176c, #373895 55%, #066776);
+  scroll-padding-top: 6.5rem;
+}
+.dark {
+  --heading-gradient: linear-gradient(135deg, #ff1fa7, #00f0ff);
+}
+.dark body { background-color: black; }
+:focus-visible { outline: 3px solid #5185ed; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

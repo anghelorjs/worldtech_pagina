@@ -138,7 +138,6 @@ const About: React.FC = () => {
   const paraRef        = useRef<HTMLParagraphElement>(null);
   const badgesRef      = useRef<HTMLDivElement>(null);
   const profileRef     = useRef<HTMLDivElement>(null);
-  const mapRef         = useRef<HTMLDivElement>(null);
   const cardsRef       = useRef<HTMLDivElement>(null);
   const statsRef       = useRef<HTMLDivElement>(null);
   const socialRef      = useRef<HTMLDivElement>(null);
@@ -183,12 +182,6 @@ const About: React.FC = () => {
         { opacity: 1, scale: 1, duration: 0.9, ease: 'back.out(1.5)', ...st(profileRef.current, 'top 80%') }
       );
 
-      gsap.fromTo(
-        mapRef.current,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', ...st(mapRef.current, 'top 82%') }
-      );
-
       if (cardsRef.current) {
         gsap.fromTo(
           cardsRef.current.children,
@@ -214,13 +207,13 @@ const About: React.FC = () => {
         ref={sectionRef}
         id="sobre-nosotros"
         className="pt-40 pb-20 transition-colors duration-300 overflow-hidden"
-        style={{ backgroundColor: isDark ? '#081022' : '#86C7F5' }}
+        style={{ backgroundColor: isDark ? '#081022' : '#E7EFF8' }}
       >
         <Container>
 
           <h2 ref={titleRef} className="text-4xl md:text-5xl lg:text-5xl font-bold text-center mb-6 -mt-10">
             <span className={isDark ? 'text-white' : 'text-gray-900'}>Sobre </span>
-            <span style={{ background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <span style={{ background: 'var(--heading-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
               Technological World
             </span>
           </h2>

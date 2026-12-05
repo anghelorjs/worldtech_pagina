@@ -1,36 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useTheme } from '../../hooks/useTheme';
-
-function useVisitCount(): string {
-  const [count, setCount] = useState<string>('...');
-
-  useEffect(() => {
-    try {
-      const key = 'tw_visit_count';
-      const raw = localStorage.getItem(key);
-      const current = raw ? parseInt(raw, 10) : 0;
-      const next = current + 1;
-      localStorage.setItem(key, String(next));
-      if (next >= 1000) {
-        setCount(`${(next / 1000).toFixed(1)}k`);
-      } else {
-        setCount(String(next));
-      }
-    } catch {
-      setCount('—');
-    }
-  }, []);
-
-  return count;
-}
-
-const PALETTES = [
-  { accent: '#FF1FA7', dimAccent: 'rgba(255,31,167,0.12)', border: 'rgba(255,31,167,0.5)'  },
-  { accent: '#00F0FF', dimAccent: 'rgba(0,240,255,0.10)',  border: 'rgba(0,240,255,0.45)'  },
-  { accent: '#7B61FF', dimAccent: 'rgba(123,97,255,0.12)', border: 'rgba(123,97,255,0.5)'  },
-  { accent: '#00E5A0', dimAccent: 'rgba(0,229,160,0.10)',  border: 'rgba(0,229,160,0.45)'  },
-  { accent: '#FFB800', dimAccent: 'rgba(255,184,0,0.10)',  border: 'rgba(255,184,0,0.45)'  },
-];
+import { useEffect, useRef, useState } from 'react';
+import { useVisitCount } from '../../hooks/useVisitCount';
 
 const ICONS = [
   <svg key="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{width:18,height:18}}>
@@ -50,208 +19,67 @@ const ICONS = [
   </svg>,
 ];
 
-const css = (theme: string) => `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
-
-  .sc-root {
-    --card-w: 210px;
-    --card-h: 110px;
-    --gap: 16px;
-    --dur: 30s;
-    width: 100%;
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    padding: 12px 0;
-  }
-
-  .sc-track {
-    display: flex;
-    gap: var(--gap);
-    width: max-content;
-    animation: sc-scroll var(--dur) linear infinite;
-  }
-
-  .sc-root:hover .sc-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes sc-scroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-
-  .sc-card {
-    width: var(--card-w);
-    height: var(--card-h);
-    flex-shrink: 0;
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px 18px;
-    position: relative;
-    background: ${theme === 'dark' ? '#0c1628' : '#ffffff'};
-    border: 1px solid var(--sc-border);
-    transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(.22,.68,0,1.2), border-color 0.3s ease;
-    overflow: hidden;
-    cursor: default;
-  }
-
-  .sc-card::after {
-    content: '';
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: var(--sc-accent);
-    opacity: 0.1;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .sc-card:hover {
-    transform: translateY(-4px) scale(1.025);
-    box-shadow: 0 0 20px 2px var(--sc-border);
-    border-color: var(--sc-accent);
-  }
-
-  .sc-card:hover::after {
-    opacity: 0.2;
-    transform: scale(1.3);
-  }
-
-  .sc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .sc-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--sc-dim);
-    color: var(--sc-accent);
-    flex-shrink: 0;
-  }
-
-  .sc-badge {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.58rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sc-accent);
-    background: var(--sc-dim);
-    border: 1px solid var(--sc-border);
-    border-radius: 20px;
-    padding: 2px 7px;
-  }
-
-  .sc-value {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1.85rem;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    color: ${theme === 'dark' ? '#ffffff' : '#1a1a2e'};
-  }
-
-  .sc-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: ${theme === 'dark' ? 'rgba(160, 185, 220, 0.6)' : 'rgba(60, 80, 100, 0.6)'};
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-top: 6px;
-  }
-
-  .sc-bottom {
-    display: flex;
-    flex-direction: column;
-  }
-
-  @media (max-width: 640px) {
-    .sc-root {
-      --card-w: 160px;
-      --card-h: 90px;
-      --dur: 22s;
-    }
-    .sc-value { font-size: 1.5rem; }
-  }
-`;
-
-interface StatCardProps {
-  value: string;
-  label: string;
-  idx: number;
-}
-
-const StatCard: React.FC<StatCardProps> = ({ value, label, idx }) => {
-  const p = PALETTES[idx % PALETTES.length];
-  const icon = ICONS[idx % ICONS.length];
-
-  return (
-    <div
-      className="sc-card"
-      style={{
-        ['--sc-accent' as any]: p.accent,
-        ['--sc-dim' as any]: p.dimAccent,
-        ['--sc-border' as any]: p.border,
-      }}
-    >
-      <div className="sc-top">
-        <div className="sc-icon">{icon}</div>
-        <span className="sc-badge">World Tech</span>
-      </div>
-      <div className="sc-bottom">
-        <div className="sc-value">{value}</div>
-        <div className="sc-label">{label}</div>
-      </div>
-    </div>
-  );
-};
-
 interface StatsCarouselProps {
   stats: { value: string; label: string }[];
 }
 
-const StatsCarousel: React.FC<StatsCarouselProps> = ({ stats }) => {
-  const { theme } = useTheme();
+function move(track: HTMLDivElement, direction: number) {
+  const card = track.firstElementChild as HTMLElement | null;
+  if (!card) return;
+  const limit = track.scrollWidth - track.clientWidth;
+  const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+  let next = track.scrollLeft + direction * step;
+  if (direction > 0 && track.scrollLeft >= limit - 1) next = 0;
+  if (direction < 0 && track.scrollLeft <= 1) next = limit;
+  track.scrollTo({ left: next, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+
+export default function StatsCarousel({ stats }: StatsCarouselProps) {
+  const track = useRef<HTMLDivElement>(null);
   const visitCount = useVisitCount();
+  const [overflow, setOverflow] = useState(false);
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    const id = 'sc-styles';
-    const existing = document.getElementById(id);
-    if (existing) existing.remove();
-    const el = document.createElement('style');
-    el.id = id;
-    el.textContent = css(theme);
-    document.head.appendChild(el);
-  }, [theme]);
+    const element = track.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => setOverflow(element.scrollWidth > element.clientWidth + 1));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-  const resolved = stats.map((s) =>
-    s.label.toLowerCase().includes('visita') ? { ...s, value: visitCount } : s
-  );
+  useEffect(() => {
+    if (paused || !overflow) return;
+    const timer = window.setInterval(() => {
+      const element = track.current;
+      if (element && !document.hidden && !element.matches(':hover')) move(element, 1);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [paused, overflow]);
 
-  const doubled = [...resolved, ...resolved];
+  function advance(direction: number) {
+    setPaused(true);
+    if (track.current) move(track.current, direction);
+  }
 
   return (
-    <div className="sc-root">
-      <div className="sc-track">
-        {doubled.map((s, i) => (
-          <StatCard key={i} value={s.value} label={s.label} idx={i % resolved.length} />
+    <section aria-label="Estadísticas de la empresa">
+      <div ref={track} tabIndex={0} aria-label="Recorrer estadísticas"
+        onFocus={() => setPaused(true)} onPointerDown={() => setPaused(true)}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+        {stats.map(({ label, value }, index) => (
+          <div key={label} className="min-w-48 flex-1 snap-start rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+            <span aria-hidden="true" className="mb-3 block text-indigo-700 dark:text-cyan-300">{ICONS[index]}</span>
+            <strong className="block text-3xl tabular-nums">{label === 'Visitas' ? visitCount : value}</strong>
+            <span className="text-sm text-slate-600 dark:text-slate-300">{label}</span>
+          </div>
         ))}
       </div>
-    </div>
+      {overflow && <div className="mt-3 flex justify-center gap-3 text-slate-800 dark:text-white">
+        <button type="button" aria-label="Estadística anterior" onClick={() => advance(-1)} className="rounded-full border px-4 py-2">←</button>
+        <button type="button" className="rounded-full border px-4 py-2" onClick={() => setPaused(!paused)}>{paused ? 'Reanudar' : 'Pausar'}</button>
+        <button type="button" aria-label="Estadística siguiente" onClick={() => advance(1)} className="rounded-full border px-4 py-2">→</button>
+      </div>}
+    </section>
   );
-};
-
-export default StatsCarousel;
+}

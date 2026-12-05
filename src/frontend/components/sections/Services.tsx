@@ -93,12 +93,12 @@ const Services: React.FC = () => {
         ref={sectionRef}
         id="servicios"
         className="py-40 transition-colors duration-300 overflow-hidden"
-        style={{ backgroundColor: theme === 'dark' ? '#000000' : '#DAF5FF' }}
+        style={{ backgroundColor: theme === 'dark' ? '#000000' : '#F8FAFC' }}
       >
         <Container>
           <h2 ref={heroTitleRef} className="text-4xl md:text-5xl lg:text-5xl font-bold text-center mb-6">
             <span className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Nuestros</span>{' '}
-            <span style={{ background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <span style={{ background: 'var(--heading-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
               Servicios
             </span>
           </h2>
@@ -111,7 +111,7 @@ const Services: React.FC = () => {
           <div className="mb-20">
             <div ref={advTitleRef}>
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-4">
-                <span style={{ background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                <span style={{ background: 'var(--heading-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                   Soluciones Tecnológicas Avanzadas
                 </span>
               </h3>
@@ -132,7 +132,7 @@ const Services: React.FC = () => {
           <div>
             <div ref={webTitleRef}>
               <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-4">
-                <span style={{ background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                <span style={{ background: 'var(--heading-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                   Desarrollo Web Profesional
                 </span>
               </h3>

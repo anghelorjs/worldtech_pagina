@@ -10,15 +10,6 @@ interface ButtonProps {
 const Button: React.FC<ButtonProps> = ({ href, children }) => {
   const { theme } = useTheme();
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (href?.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
 
   const content = children || (
     <>
@@ -69,7 +60,7 @@ const Button: React.FC<ButtonProps> = ({ href, children }) => {
     return (
       <StyledWrapper theme={theme}>
         <div className="btn-wrapper">
-          <a href={href} onClick={handleClick} className="btn">
+          <a href={href} className="btn">
             {content}
           </a>
         </div>

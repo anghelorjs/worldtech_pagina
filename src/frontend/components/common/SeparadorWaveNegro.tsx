@@ -13,7 +13,7 @@ const SeparadorWave: React.FC<SeparadorWaveProps> = ({
   const { theme } = useTheme();
   
   // Determinar el color según el tema si no se proporciona uno personalizado
-  const fillColor = customFillColor || (theme === 'dark' ? '#000000' : '#DAF5FF');
+  const fillColor = customFillColor || (theme === 'dark' ? '#000000' : '#F8FAFC');
 
   return (
     <div className={`absolute top-0 left-0 w-full leading-none overflow-hidden ${className}`}>

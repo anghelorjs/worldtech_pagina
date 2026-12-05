@@ -71,3 +71,11 @@ export default defineConfig([
   },
 ])
 ```
+
+## Contador de visitas en producción
+
+Publica el contenido de `dist/` en un servidor PHP 8 con PDO SQLite. El navegador registra una visita por carga con `POST /api/visitas.php`. Mientras la pestaña está visible, consulta el total cada minuto con GET. Si el servicio falla, muestra un guion hasta disponer de un dato real.
+
+Configura `WT_VISITS_DIR` con una ruta persistente fuera del directorio público y concede escritura al usuario de PHP. Por defecto usa `worldtech-data` junto al directorio público. Conserva esta carpeta entre despliegues. Este almacenamiento sirve para una sola instancia del sitio. En alojamiento estático, enruta `/api/visitas.php` a un servidor PHP con ese almacenamiento.
+
+Para probar la versión compilada con el contador, ejecuta `npm run build` y `php -S 127.0.0.1:8080 -t dist`. Para usar Vite en desarrollo, inicia primero `php -S 127.0.0.1:8080 -t public` y luego `npm run dev`.

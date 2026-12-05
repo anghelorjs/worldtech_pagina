@@ -59,11 +59,11 @@ const Contact: React.FC = () => {
         ref={sectionRef}
         id="contacto"
         className="py-40 transition-colors duration-300 overflow-hidden"
-        style={{ backgroundColor: isDark ? '#081022' : '#86C7F5' }}
+        style={{ backgroundColor: isDark ? '#081022' : '#E7EFF8' }}
       >
         <Container>
           <h2 ref={titleRef} className="text-4xl md:text-5xl lg:text-5xl font-bold text-center mb-16">
-            <span style={{ background: 'linear-gradient(135deg, #FF1FA7, #00F0FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <span style={{ background: 'var(--heading-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
               Contáctanos
             </span>
           </h2>
@@ -87,7 +87,7 @@ const Contact: React.FC = () => {
                 </h3>
               </div>
               <div className="flex justify-center pt-0 lg:pt-5">
-                <ContactIcons email="technological.world.dev@gmail.com" phone="77575921" location="https://maps.app.goo.gl/HWmuf5E2ntze7nQD6" />
+                <ContactIcons email="technological.world.dev@gmail.com" phone="59177575921" location="https://maps.app.goo.gl/HWmuf5E2ntze7nQD6" />
               </div>
             </div>
 

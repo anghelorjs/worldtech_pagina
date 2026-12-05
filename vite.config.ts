@@ -15,7 +15,7 @@ export default defineConfig({
       ext: '.br',
     }),
     visualizer({
-      open: true,
+      open: false,
       filename: 'dist/stats.html',
     }),
   ],
@@ -42,6 +42,7 @@ export default defineConfig({
   server: {
     open: true,
     cors: true,
+    proxy: { '/api/visitas.php': 'http://127.0.0.1:8080' },
   },
 
   optimizeDeps: {

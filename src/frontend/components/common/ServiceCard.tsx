@@ -47,11 +47,11 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <div className={`w-full rounded-3xl overflow-hidden border transition-colors duration-300 ${
       theme === 'dark' 
-        ? 'bg-black-900/40 border-white-800/50 backdrop-blur-sm' 
-        : 'bg-white/80 border-gray-800/50 shadow-lg backdrop-blur-sm'
+        ? 'bg-slate-900/40 border-slate-700 backdrop-blur-sm'
+        : 'bg-white/80 border-slate-200 shadow-lg backdrop-blur-sm'
     }`}>
-      <div className="flex flex-col md:flex-row min-h-[500px] md:min-h-[450px] h-[500px] md:h-auto">
-        <div className={`relative w-full h-[50%] md:h-auto md:w-[70%] ${imageColumnOrder}`}>
+      <div className="flex flex-col md:flex-row md:min-h-[420px]">
+        <div className={`relative w-full min-h-56 md:w-1/2 ${imageColumnOrder}`}>
           <div className="absolute inset-0">
             <img 
               src={imageSrc}  // ✅ AHORA USA LA RUTA CORRECTA

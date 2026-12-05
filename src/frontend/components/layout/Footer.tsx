@@ -1,8 +1,8 @@
+import { navLinks } from '../../../data/navigation';
 import React from 'react';
 import { useTheme } from '../../hooks/useTheme';
 import Container from '../common/Container';
 import QuickLinks from '../common/QuickLinks';
-import ServiceLinks from '../common/ServiceLinks';
 import FooterContact from '../common/FooterContact';
 
 import logoLight from '../../assets/images/logo-light.webp';
@@ -11,12 +11,6 @@ import logoDark from '../../assets/images/logo-dark.webp';
 const Footer: React.FC = () => {
   const { theme } = useTheme();
   
-  const quickLinks = [
-    { name: 'Inicio', href: '#inicio' },
-    { name: 'Sobre Nosotros', href: '#sobre-nosotros' },
-    { name: 'Servicios', href: '#servicios' },
-    { name: 'Contacto', href: '#contacto' },
-  ];
 
   const services = [
     { name: 'Informática Forense', href: '#servicios' },
@@ -33,7 +27,7 @@ const Footer: React.FC = () => {
     <footer 
       className="py-12 transition-colors duration-300"
       style={{ 
-        backgroundColor: theme === 'dark' ? '#000000' : '#DAF5FF'
+        backgroundColor: theme === 'dark' ? '#000000' : '#F8FAFC'
       }}
     >
       <Container>
@@ -54,7 +48,7 @@ const Footer: React.FC = () => {
             }`}>
               Enlaces Rápidos
             </h3>
-            <QuickLinks links={quickLinks} />
+            <QuickLinks links={navLinks} />
           </div>
 
           {/* Servicios */}
@@ -64,7 +58,7 @@ const Footer: React.FC = () => {
             }`}>
               Servicios
             </h3>
-            <ServiceLinks services={services} />
+            <QuickLinks links={services} />
           </div>
 
           {/* Contacto */}
@@ -77,7 +71,7 @@ const Footer: React.FC = () => {
             <div className="flex justify-center lg:justify-center">
               <FooterContact 
                 email="technological.world.dev@gmail.com"
-                phone="77575921"
+                phone="59177575921"
                 location="https://maps.app.goo.gl/HWmuf5E2ntze7nQD6"
               />
             </div>

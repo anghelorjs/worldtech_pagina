@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useTheme } from '../../hooks/useTheme';
+import { productos } from '../../../data/productos';
 import { services } from '../../data/services';
 
 /* ─── Validation rules ──────────────────────────────────────────── */
@@ -22,7 +23,7 @@ function validate(data: typeof INITIAL): Partial<typeof INITIAL> {
     errors.email = 'Correo electrónico inválido.';
   }
 
-  if (data.telefono.trim() && !PHONE_RE.test(data.telefono.trim())) {
+  if (data.telefono.trim() && (!PHONE_RE.test(data.telefono.trim()) || data.telefono.replace(/\D/g, '').length < 7)) {
     errors.telefono = 'Número de teléfono inválido.';
   }
 
@@ -85,24 +86,21 @@ const ContactForm: React.FC = () => {
 
     const phoneNumber = '59177575921';
     const message =
-      `*Nuevo mensaje de contacto*%0A%0A` +
-      `*Nombre:* ${formData.nombre}%0A` +
-      `*Email:* ${formData.email}%0A` +
-      `*Teléfono:* ${formData.telefono || 'No proporcionado'}%0A` +
-      `*Servicio de interés:* ${getServiceName(formData.servicio)}%0A` +
-      `*Mensaje:*%0A${formData.mensaje}`;
+      `*Nuevo mensaje de contacto*\n\n` +
+      `*Nombre:* ${formData.nombre}\n` +
+      `*Email:* ${formData.email}\n` +
+      `*Teléfono:* ${formData.telefono || 'No proporcionado'}\n` +
+      `*Servicio de interés:* ${getServiceName(formData.servicio)}\n` +
+      `*Mensaje:*\n${formData.mensaje}`;
 
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
-    setFormData({ ...INITIAL });
-    setTouched({});
-    setErrors({});
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 4000);
   };
 
   const getServiceName = (serviceId: string) => {
     const service = services.find(s => s.id === serviceId);
-    return service ? service.title : 'No especificado';
+    return service?.title ?? productos.find(p => p.id === serviceId)?.nombre ?? 'No especificado';
   };
 
   const field = (name: keyof typeof INITIAL) => ({
@@ -117,20 +115,22 @@ const ContactForm: React.FC = () => {
           <div id="login-lable">Envíanos un mensaje</div>
 
           {submitted && (
-            <div className="success-banner">
-              ✓ Mensaje enviado correctamente
+            <div className="success-banner" role="status">
+              Continúa en WhatsApp para enviar tu mensaje.
             </div>
           )}
 
           {/* Row 1 */}
           <div className="form-row">
             <div className="form-group">
-              <label>Nombre Completo *</label>
+              <label htmlFor="contacto-nombre">Nombre Completo *</label>
               <div className={`input-wrap ${field('nombre').hasError ? 'error' : ''} ${field('nombre').hasSuccess ? 'success' : ''}`}>
                 <input
                   className="form-content"
                   type="text"
+                  id="contacto-nombre"
                   name="nombre"
+                  aria-invalid={Boolean(field('nombre').hasError)}
                   placeholder="Tu nombre"
                   value={formData.nombre}
                   onChange={handleChange}
@@ -142,12 +142,14 @@ const ContactForm: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label>Correo Electrónico *</label>
+              <label htmlFor="contacto-email">Correo Electrónico *</label>
               <div className={`input-wrap ${field('email').hasError ? 'error' : ''} ${field('email').hasSuccess ? 'success' : ''}`}>
                 <input
                   className="form-content"
                   type="email"
+                  id="contacto-email"
                   name="email"
+                  aria-invalid={Boolean(field('email').hasError)}
                   placeholder="tu@email.com"
                   value={formData.email}
                   onChange={handleChange}
@@ -162,12 +164,14 @@ const ContactForm: React.FC = () => {
           {/* Row 2 */}
           <div className="form-row">
             <div className="form-group">
-              <label>Teléfono <span className="optional">(opcional)</span></label>
+              <label htmlFor="contacto-telefono">Teléfono <span className="optional">(opcional)</span></label>
               <div className={`input-wrap ${field('telefono').hasError ? 'error' : ''} ${field('telefono').hasSuccess ? 'success' : ''}`}>
                 <input
                   className="form-content"
                   type="tel"
+                  id="contacto-telefono"
                   name="telefono"
+                  aria-invalid={Boolean(field('telefono').hasError)}
                   placeholder="Tu teléfono"
                   value={formData.telefono}
                   onChange={handleChange}
@@ -179,17 +183,20 @@ const ContactForm: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label>Servicio de Interés *</label>
+              <label htmlFor="contacto-servicio">Servicio de Interés *</label>
               <div className={`input-wrap ${field('servicio').hasError ? 'error' : ''} ${field('servicio').hasSuccess ? 'success' : ''}`}>
                 <select
                   className="form-content"
+                  id="contacto-servicio"
                   name="servicio"
+                  aria-invalid={Boolean(field('servicio').hasError)}
                   aria-label="Servicio de Interés"
                   value={formData.servicio}
                   onChange={handleChange}
                   onBlur={handleBlur}
                 >
                   <option value="" disabled>Selecciona...</option>
+                  {productos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
                   {services.map(service => (
                     <option key={service.id} value={service.id}>{service.title}</option>
                   ))}
@@ -202,11 +209,13 @@ const ContactForm: React.FC = () => {
 
           {/* Row 3 */}
           <div className="form-group full-width">
-            <label>Mensaje *</label>
+            <label htmlFor="contacto-mensaje">Mensaje *</label>
             <div className={`input-wrap ${field('mensaje').hasError ? 'error' : ''} ${field('mensaje').hasSuccess ? 'success' : ''}`}>
               <textarea
                 className="form-content textarea"
-                name="mensaje"
+                id="contacto-mensaje"
+                  name="mensaje"
+                  aria-invalid={Boolean(field('mensaje').hasError)}
                 placeholder="Cuéntanos sobre tu proyecto..."
                 rows={4}
                 value={formData.mensaje}
