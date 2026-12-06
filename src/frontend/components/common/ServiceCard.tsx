@@ -54,6 +54,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         <div className={`relative w-full min-h-56 md:w-1/2 ${imageColumnOrder}`}>
           <div className="absolute inset-0">
             <img 
+              loading="lazy" decoding="async"
               src={imageSrc}  // ✅ AHORA USA LA RUTA CORRECTA
               alt={`${title} - Servicio tecnológico de Technological World`}
               className="w-full h-full object-cover"

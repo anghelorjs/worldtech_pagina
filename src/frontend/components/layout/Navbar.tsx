@@ -17,7 +17,8 @@ const Navbar: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -39,7 +40,8 @@ const Navbar: React.FC = () => {
 
 
   // ✅ USAR LAS IMPORTACIONES EN VEZ DE RUTAS STRING
-  const logoSrc = theme === 'dark' ? logoLight : logoDark;
+  const darkBar = !isScrolled || theme === 'dark';
+  const logoSrc = darkBar ? logoLight : logoDark;
 
   return (
     <nav
@@ -48,26 +50,21 @@ const Navbar: React.FC = () => {
     >
       <div
         className={`
-          rounded-full px-8 py-4 transition-all duration-300
-          ${isScrolled 
-            ? theme === 'dark' 
-              ? 'bg-black/80 backdrop-blur-md' 
-              : 'bg-white/80 backdrop-blur-md shadow-lg'
-            : theme === 'dark'
-              ? 'bg-black/80 backdrop-blur-md'
-              : 'bg-white/80 backdrop-blur-md'
-          }
-          border ${theme === 'dark' ? 'border-white/40' : 'border-black/40'}
+          rounded-2xl px-4 py-2 sm:px-6 transition-colors duration-300
+          ${isScrolled
+            ? darkBar ? 'bg-black/85 backdrop-blur-md shadow-lg' : 'bg-white/95 backdrop-blur-md shadow-lg'
+            : 'bg-transparent'}
         `}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center">
+          <a href="#inicio" onClick={handleLinkClick} aria-label="World Tech, inicio" className="flex items-center gap-3">
             <img 
               src={logoSrc}
-              alt="Technological World" 
-              className="h-10 w-auto"
+              alt=""
+              width="46" height="40" className="h-10 w-auto"
             />
-          </div>
+            <span className={`text-lg font-bold tracking-tight ${darkBar ? 'text-white' : 'text-slate-900'}`}>World Tech</span>
+          </a>
 
           {/* Menú de navegación desktop */}
           <div className="hidden lg:flex items-center space-x-8">
@@ -77,8 +74,8 @@ const Navbar: React.FC = () => {
                 href={link.href}
                 className={`
                   transition-colors font-medium
-                  ${theme === 'dark' 
-                    ? 'text-gray-300 hover:text-blue-500' 
+                  ${darkBar
+                    ? 'text-stone-200 hover:text-red-300'
                     : 'text-gray-600 hover:text-blue-600'
                   }
                 `}
@@ -90,7 +87,7 @@ const Navbar: React.FC = () => {
 
           <div className="flex items-center gap-4">
             {/* Botón de tema */}
-            <ThemeToggle />
+            <ThemeToggle darkSurface={darkBar} />
 
             <button ref={menuButton}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -106,7 +103,7 @@ const Navbar: React.FC = () => {
                   viewBox="0 0 24 24" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg"
-                  className={theme === 'dark' ? 'text-white' : 'text-gray-800'}
+                  className={darkBar ? 'text-white' : 'text-gray-800'}
                 >
                   <path 
                     d="M18 6L6 18M6 6L18 18" 
@@ -123,7 +120,7 @@ const Navbar: React.FC = () => {
                   viewBox="0 0 24 24" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg"
-                  className={theme === 'dark' ? 'text-white' : 'text-gray-800'}
+                  className={darkBar ? 'text-white' : 'text-gray-800'}
                 >
                   <path 
                     d="M4 6H20M4 12H20M4 18H20" 

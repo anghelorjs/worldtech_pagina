@@ -16,9 +16,7 @@
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/frontend/components/hero/hero.css" />
     <!-- seo:start -->
     <title>Software, informática forense y soporte en Bolivia | World Tech</title>
     <meta name="description" content="Desarrollo de software, informática forense, recuperación de datos y servicio técnico de computadoras en Bolivia. Conoce Technological World Bolivia." />
@@ -44,7 +42,40 @@
     <!-- seo:end -->
   </head>
   <body>
-    <div id="root"></div>
+    <!-- wt-intro -->
+    <script>
+      (() => {
+        const intro = document.querySelector('.wt-intro');
+        if (!intro || location.hash || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+        try {
+          if (sessionStorage.getItem('wt-intro')) return;
+          sessionStorage.setItem('wt-intro', '1');
+        } catch { /* Storage is optional. */ }
+        const events = new AbortController();
+        const dismiss = () => {
+          intro.hidden = true;
+          events.abort();
+          clearTimeout(timeout);
+        };
+        const timeout = setTimeout(dismiss, 950);
+        intro.addEventListener('click', dismiss, { signal: events.signal });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Tab' || e.key === 'Escape') dismiss();
+        }, { signal: events.signal });
+        intro.hidden = false;
+      })();
+    </script>
+    <div id="root">
+      <!-- wt-hero -->
+      <div class="wt-fallback">
+        <section id="sobre-nosotros"><h2>World Tech</h2><p>Desarrollo de software y servicio técnico en La Paz, Bolivia.</p></section>
+        <section id="productos"><h2>Productos</h2>
+          <a href="https://chitiemprendimiento.com/" target="_blank" rel="noopener noreferrer">Chiti Emprendimiento</a> ·
+          <a href="https://demohotel.technologicalworldbolivia.com/auth/login" target="_blank" rel="noopener noreferrer">Demo hotelera</a>
+        </section>
+        <section id="contacto"><h2>Contacto</h2><a href="https://wa.me/59177575921" target="_blank" rel="noopener noreferrer">Cotiza por WhatsApp</a></section>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

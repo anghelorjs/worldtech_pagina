@@ -91,7 +91,6 @@ const Services: React.FC = () => {
       <SchemaServices />
       <section
         ref={sectionRef}
-        id="servicios"
         className="py-40 transition-colors duration-300 overflow-hidden"
         style={{ backgroundColor: theme === 'dark' ? '#000000' : '#F8FAFC' }}
       >

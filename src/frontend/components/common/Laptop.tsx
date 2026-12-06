@@ -16,7 +16,8 @@ const Laptop: React.FC<LaptopProps> = ({ logoSrc = logoSvg }) => {
               <div className="camera" />
               <div className="display">
                 <img
-                  src={logoSrc}
+                  loading="lazy" decoding="async"
+              src={logoSrc}
                   alt="Logo"
                   className="screen-logo"
                 />

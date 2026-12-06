@@ -1,3 +1,7 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { HeroSurface } from './src/frontend/components/hero/HeroSurface';
+import { Preloader } from './src/frontend/components/hero/Preloader';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
@@ -5,6 +9,15 @@ import viteCompression from 'vite-plugin-compression';
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'world-tech-hero-html',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: html => html
+          .replace('<!-- wt-hero -->', renderToStaticMarkup(createElement(HeroSurface)))
+          .replace('<!-- wt-intro -->', renderToStaticMarkup(createElement(Preloader))),
+      },
+    },
     react(),
     viteCompression({
       algorithm: 'gzip',

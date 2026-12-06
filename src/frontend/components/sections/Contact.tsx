@@ -57,7 +57,6 @@ const Contact: React.FC = () => {
       <ContactSEO />
       <section
         ref={sectionRef}
-        id="contacto"
         className="py-40 transition-colors duration-300 overflow-hidden"
         style={{ backgroundColor: isDark ? '#081022' : '#E7EFF8' }}
       >
